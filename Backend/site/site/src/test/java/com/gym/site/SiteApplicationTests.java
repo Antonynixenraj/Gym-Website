@@ -1,10 +1,10 @@
-package Gym;
+package com.gym.site;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class GymApplicationTests {
+class SiteApplicationTests {
 
 	@Test
 	void contextLoads() {
