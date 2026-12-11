@@ -8,5 +8,6 @@ import java.util.Optional;
 
 @Repository
 public interface UserRepo extends JpaRepository<User,Long> {
-    Optional<User> findByEmailAndPassword(String email,String password);
+    Optional<User> findPasswordByEmail(String email);
+
 }

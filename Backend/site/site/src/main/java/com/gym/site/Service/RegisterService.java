@@ -1,5 +1,6 @@
 package com.gym.site.Service;
 
+import com.gym.site.Configuration.PasswordEncrypt;
 import com.gym.site.Database.User;
 import com.gym.site.Repository.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,6 +12,8 @@ public class RegisterService {
 
     @Autowired
     UserRepo repo;
+    @Autowired
+    PasswordEncrypt encrypt;
 
     public RegisterService(UserRepo repo) {
         this.repo = repo;
@@ -18,7 +21,7 @@ public class RegisterService {
 
     public void addUser(String name, String email, long phNumber,
                         String password, LocalDate dob) {
-        repo.save(new User(name, email, phNumber, password, dob));
+        repo.save(new User(name, email, phNumber, encrypt.passwordEncrypt( password), dob));
     }
 
 

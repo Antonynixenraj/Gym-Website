@@ -1,5 +1,6 @@
 package com.gym.site.Controller;
 
+import com.gym.site.Configuration.PasswordEncrypt;
 import com.gym.site.Service.LoginService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +14,9 @@ public class Login {
 
     @Autowired
     LoginService loginService;
+
+    @Autowired
+    PasswordEncrypt encrypt;
 
     @PostMapping("/login")
     public ResponseEntity<String> login(@RequestBody Loginreq req) {
